@@ -27,8 +27,19 @@
         padding: 0 24px;
         font-family: 'Montserrat', sans-serif;
         color: var(--text);
-        background: url('background.jpg') center center / cover no-repeat fixed;
+        background: transparent;
         overflow-x: hidden;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url('background.jpg') center center / cover no-repeat;
+        z-index: -2;
+        pointer-events: none;
+        transform: translateZ(0);
     }
 
     body::after {
@@ -40,7 +51,7 @@
         height: var(--hands-space);
         background: linear-gradient(to top, rgba(255, 248, 242, 0.18), rgba(255, 248, 242, 0));
         pointer-events: none;
-        z-index: 3;
+        z-index: -1;
     }
 
     .page {
@@ -158,6 +169,7 @@
         color: var(--muted);
         text-shadow: 0 1px 14px rgba(255, 248, 242, 0.9);
         margin-top: -1vh;
+        margin-left: -10vh;
     }
 
     .event-line strong {
@@ -613,7 +625,7 @@
 
             <p class="intro">Bice nam veliko zadovoljstvo da ovaj poseban dan podijelimo sa vama.</p>
             <div class="buttons">
-                <button class="button b utton-primary" type="button" data-rsvp-open>Potvrdi dolazak</button>
+                <button class="button button-primary" type="button" data-rsvp-open>Potvrdi dolazak</button>
             </div>
 
             <p class="footer-note">Radujemo se sto cemo ovaj dan podijeliti sa vama.</p>
